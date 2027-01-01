@@ -5,6 +5,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+- Responses with `Content-Encoding: zstd`, which browsers and many builds of `curl --compressed` ask for, are decoded like gzip, deflate and br: `body_contains` and the search on the Traffic page find their text, `traffic_get` shows it, and `bind_fact_traffic` can match a quote from it. A search does not find the text of zstd responses recorded before the upgrade. One that needs a window over 8 MiB, the most the encoding allows, stays compressed.
+
 ### Fixed
 - `traffic_clear` and the host, path, identity and search filters of the traffic tools and the Traffic page match `_` and `%` literally. They were wildcards, so clearing `web_1` also deleted the traffic of `web-1`, and clearing `%` deleted everything that no finding or fact cites. So did a host that starts with a NUL character, which now matches nothing.
 - Traffic filters that cannot be applied are refused, where they were ignored and every exchange was returned as if it matched: `body_contains` under three characters in `traffic_search`, an unknown `status` in `traffic_har_export`, and in the web API, with status 400, those two, `tag`, `resp_min` and `resp_max` on `GET /api/traffic` and `tag` and `port` on `GET /api/traffic/streams`. The Traffic page searches bodies from the third character on, filters by a status once it is whole, and shows why a filter was refused.
