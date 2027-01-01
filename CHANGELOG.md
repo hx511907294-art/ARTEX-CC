@@ -27,6 +27,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Text with a NUL byte, as in `file=passwd\0.png`, can be recorded. `record_fact`, `report_finding`, `insert_assets`, scanner imports and other tools that write to the graph answered with a database error, since PostgreSQL does not store that byte. It is now stored as `\x00`, and `bind_fact_traffic` and `bind_fact_evidence` find a quote that has the byte or that form in the traffic or output.
 - Long text is cut between characters in the summary of an imported nuclei finding, the title of a chat conversation and the search results of the web UI. A cut inside a character of several bytes left a replacement character, and could keep the nuclei finding from being imported.
 - With `ARTEX_NOISE_PROFILE` set, a `429` or `503` whose `Retry-After` gives more seconds than the profile's maximum delay pauses the `enrich_*` probes of that host for the maximum delay. It did not pause them at all.
+- The asset filter of `list_assets` and the Assets page takes `%`, `_` and `\` as plain characters, where `url=user_id` also found `/userXid` and `page_title="C:\\temp"` did not find `C:\temp` (#870). `technology!=nginx` is now the opposite of `technology=nginx` and leaves out `nginx/1.18.0` too. For text fields `!=` still compares the whole value, which the tool description now says. A port outside 0 to 65535 is refused with that message instead of a database error.
 
 ## [0.16.1] - 2027-01-01
 
