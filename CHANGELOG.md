@@ -5,6 +5,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Fixed
+- `traffic_clear` and the host, path, identity and search filters of the traffic tools and the Traffic page match `_` and `%` literally. They were wildcards, so clearing `web_1` also deleted the traffic of `web-1`, and clearing `%` deleted everything that no finding or fact cites. So did a host that starts with a NUL character, which now matches nothing.
+
 ## [0.16.1] - 2027-01-01
 
 ### Upgrade notes
