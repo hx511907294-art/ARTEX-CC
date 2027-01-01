@@ -25,6 +25,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - A client that gives up on a request through the recording proxy no longer leaves an error with a stack trace in the server log. Stopping `ffuf` or a chat agent wrote one for each request in flight.
 - A URL with an IPv6 host and an `@` in its path, query or fragment, such as `http://[2001:db8::2]:8080/@user/x`, is stored as it is (#860). The address was taken for a login, so the asset got the wrong host and a credential that does not exist was saved. Assets and credentials stored that way are not corrected: delete them and import the output again.
 - Text with a NUL byte, as in `file=passwd\0.png`, can be recorded. `record_fact`, `report_finding`, `insert_assets`, scanner imports and other tools that write to the graph answered with a database error, since PostgreSQL does not store that byte. It is now stored as `\x00`, and `bind_fact_traffic` and `bind_fact_evidence` find a quote that has the byte or that form in the traffic or output.
+- Long text is cut between characters in the summary of an imported nuclei finding, the title of a chat conversation and the search results of the web UI. A cut inside a character of several bytes left a replacement character, and could keep the nuclei finding from being imported.
 
 ## [0.16.1] - 2027-01-01
 
